@@ -624,6 +624,7 @@ function createFreshGame() {
     submissions: 0,
     favoritePositions: {},
     finalReason: "",
+    rollSummary: null,
     rewardChoices: [],
     roll: null,
   };
@@ -693,31 +694,50 @@ function nextTurnSetup() {
 function endRoll(result, reason) {
   game.roll.ended = true;
   game.finalReason = reason;
+  game.rollSummary = {
+    result,
+    reason,
+    playerScore: game.roll.playerScore,
+    opponentScore: game.roll.opponentScore,
+    playerThreat: game.roll.playerThreat,
+    opponentThreat: game.roll.opponentThreat,
+    position: game.roll.position,
+    rollNumber: game.currentRollIndex + 1,
+  };
   if (result === "win") {
     game.rollsWon += 1;
     if (reason.includes("Submission")) {
       game.submissions += 1;
     }
-    if (game.rollsWon >= 2 && game.currentRollIndex === 2) {
-      game.screen = "result";
-      return;
-    }
     if (game.currentRollIndex < 2) {
       setupRewards();
-      game.screen = "reward";
-      return;
     }
-    game.screen = "result";
     return;
   }
 
   game.rollsLost += 1;
+}
+
+function continueAfterRollSummary() {
+  if (!game.rollSummary) return;
+  const summary = game.rollSummary;
+  game.rollSummary = null;
+
   if (game.rollsLost >= 2 || game.currentRollIndex >= 2) {
     game.screen = "result";
+    render();
     return;
   }
+
+  if (summary.result === "win" && game.currentRollIndex < 2) {
+    game.screen = "reward";
+    render();
+    return;
+  }
+
   game.currentRollIndex += 1;
   game.screen = "rollIntro";
+  render();
 }
 
 function setupRewards() {
@@ -1362,7 +1382,6 @@ function renderRollIntro() {
         <h1 class="screen-title">${opponent.name}</h1>
         <p class="body-copy">${opponent.intro}</p>
         <div class="mat-stage">
-          <div class="mat-label"><span>You</span><span>${opponent.trait}</span></div>
           ${renderSpriteScene("standing")}
         </div>
         <div class="mini-grid">
@@ -1397,22 +1416,65 @@ function renderCombat() {
           <strong>Current Position</strong>
           <p>${position.label}</p>
         </section>
-        <div class="mat-stage ${roll.playerThreat >= 5 || roll.opponentThreat >= 5 ? "threat-high" : ""}">
-          <div class="mat-label">
-            <span>Control ${roll.control}/3</span>
-            <span>Threat ${roll.playerThreat} - ${roll.opponentThreat}</span>
+        <section class="combat-stats-panel">
+          <div>
+            <span>Control</span>
+            <strong>${roll.control}/3</strong>
           </div>
+          <div>
+            <span>Your Threat</span>
+            <strong>${roll.playerThreat}/6</strong>
+          </div>
+          <div>
+            <span>Opp Threat</span>
+            <strong>${roll.opponentThreat}/6</strong>
+          </div>
+        </section>
+        <div class="mat-stage ${roll.playerThreat >= 5 || roll.opponentThreat >= 5 ? "threat-high" : ""}">
           ${renderSpriteScene(roll.position)}
         </div>
-        <section class="result-panel">
+        <section class="result-panel ${roll.log === "Touch a technique to start the roll." ? "idle" : "active"}">
+          <strong>${roll.log === "Touch a technique to start the roll." ? "Ready" : "Last Exchange"}</strong>
           <p>${roll.log}</p>
         </section>
       </div>
       <section class="hand" aria-label="Technique cards">
         ${roll.hand.length ? roll.hand.map((card) => renderTechniqueCard(card)).join("") : `<div class="empty-note">No clean technique. Breathe and reset.</div>`}
       </section>
+      ${game.rollSummary ? renderRollSummaryModal() : ""}
     </section>
   `;
+}
+
+function renderRollSummaryModal() {
+  const summary = game.rollSummary;
+  const won = summary.result === "win";
+  const title = won ? "Roll Won" : "Roll Lost";
+  const button = getRollSummaryButtonLabel();
+  return `
+    <div class="modal-backdrop">
+      <section class="modal-card roll-summary-card ${won ? "won" : "lost"}">
+        <p class="eyebrow">Roll ${summary.rollNumber}</p>
+        <h2>${title}</h2>
+        <p class="summary-reason">${summary.reason}</p>
+        <div class="summary-score">
+          <div><span>You</span><strong>${summary.playerScore}</strong></div>
+          <div><span>Opp</span><strong>${summary.opponentScore}</strong></div>
+        </div>
+        <div class="summary-meta">
+          <span>Threat ${summary.playerThreat} - ${summary.opponentThreat}</span>
+          <span>${POSITIONS[summary.position]?.label || "Standing"}</span>
+        </div>
+        <button class="primary-button" data-action="continue-roll-summary">${button}</button>
+      </section>
+    </div>
+  `;
+}
+
+function getRollSummaryButtonLabel() {
+  if (game.rollsLost >= 2 || game.currentRollIndex >= 2) return "See Run Result";
+  if (game.rollSummary?.result === "win") return "Choose Reward";
+  return "Next Roll";
 }
 
 function renderScoreboard(roll) {
@@ -1490,7 +1552,6 @@ function renderResult() {
         <h1 class="screen-title">${title}</h1>
         <p class="body-copy">${subtitle}</p>
         <div class="mat-stage ${won ? "" : "threat-high"}">
-          <div class="mat-label"><span>Mat Crawl</span><span>${won ? "Win" : "Reset"}</span></div>
           ${renderSpriteScene(game.roll?.position || "standing")}
         </div>
         <div class="run-stats">
@@ -1527,6 +1588,7 @@ document.addEventListener("click", (event) => {
     }
     if (action === "choose-style") chooseStyle(actionEl.dataset.style);
     if (action === "start-roll") startRoll();
+    if (action === "continue-roll-summary") continueAfterRollSummary();
     if (action === "how-to") {
       game.showHowTo = true;
       render();
