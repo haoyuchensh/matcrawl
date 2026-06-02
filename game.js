@@ -67,12 +67,11 @@ const CARD_POOL = [
     valid: ["standing"],
     cost: 1,
     chance: 90,
-    text: "Move to Bottom Guard, gain +1 Control",
+    text: "Move to Bottom Guard",
     tags: ["guard"],
     counters: [],
     apply: (game) => {
       setPosition(game, "bottom_guard");
-      changeControl(game, 1);
     },
   },
   {
@@ -127,10 +126,10 @@ const CARD_POOL = [
     valid: ["bottom_guard"],
     cost: 3,
     chance: 60,
-    text: "Gain +3 Threat",
+    text: "Win this Roll by submission",
     tags: ["submission", "choke"],
     counters: ["submission"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 3)),
+    apply: () => {},
   },
   {
     id: "armbar_guard",
@@ -139,13 +138,10 @@ const CARD_POOL = [
     valid: ["bottom_guard"],
     cost: 3,
     chance: 55,
-    text: "Gain +3 Threat, lose 1 Control",
+    text: "Win this Roll by submission",
     tags: ["submission", "joint"],
     counters: ["pass"],
-    apply: (game, card) => {
-      addPlayerThreat(game, rewardThreatBonus(game, card, 3));
-      changeControl(game, -1);
-    },
+    apply: () => {},
   },
   {
     id: "collar_choke_guard",
@@ -154,10 +150,10 @@ const CARD_POOL = [
     valid: ["bottom_guard"],
     cost: 2,
     chance: 65,
-    text: "Gain +2 Threat from guard",
+    text: "Win this Roll by submission",
     tags: ["submission", "choke"],
     counters: ["pass"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 2)),
+    apply: () => {},
   },
   {
     id: "guillotine",
@@ -166,10 +162,10 @@ const CARD_POOL = [
     valid: ["standing", "bottom_guard"],
     cost: 2,
     chance: 55,
-    text: "Gain +2 Threat, counters takedowns",
+    text: "Win this Roll by submission, counters takedowns",
     tags: ["submission", "choke"],
     counters: ["takedown"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 2)),
+    apply: () => {},
   },
   {
     id: "knee_cut",
@@ -194,13 +190,12 @@ const CARD_POOL = [
     valid: ["top_guard"],
     cost: 3,
     chance: 65,
-    text: "+3 Score, move to Side Control, gain +1 Control",
+    text: "+3 Score, move to Side Control",
     tags: ["pass", "pressure"],
     counters: ["sweep", "recover"],
     apply: (game) => {
       scorePlayer(game, 3);
       setPosition(game, "side_control");
-      changeControl(game, 1);
       applyHeavyHips(game);
     },
   },
@@ -227,13 +222,12 @@ const CARD_POOL = [
     valid: ["top_guard", "top_half_guard"],
     cost: 3,
     chance: 65,
-    text: "+3 Score, move to Side Control, gain +1 Control",
+    text: "+3 Score, move to Side Control",
     tags: ["pass", "pressure"],
     counters: ["sweep", "recover"],
     apply: (game) => {
       scorePlayer(game, 3);
       setPosition(game, "side_control");
-      changeControl(game, 1);
       applyHeavyHips(game);
     },
   },
@@ -244,13 +238,12 @@ const CARD_POOL = [
     valid: ["top_guard", "top_half_guard"],
     cost: 2,
     chance: 60,
-    text: "+3 Score, move to Side Control, gain +1 Control",
+    text: "+3 Score, move to Side Control",
     tags: ["pass", "speed"],
     counters: ["recover"],
     apply: (game) => {
       scorePlayer(game, 3);
       setPosition(game, "side_control");
-      changeControl(game, 1);
       applyHeavyHips(game);
     },
   },
@@ -273,15 +266,15 @@ const CARD_POOL = [
   },
   {
     id: "crossface",
-    name: "Crossface Control",
-    type: "Control",
+    name: "Crossface Hold",
+    type: "Advance",
     valid: ["side_control"],
     cost: 1,
     chance: 90,
-    text: "Gain +2 Control",
-    tags: ["control"],
+    text: "+1 Score, hold Side Control",
+    tags: ["advance"],
     counters: ["recover"],
-    apply: (game) => changeControl(game, 2),
+    apply: (game) => scorePlayer(game, 1),
   },
   {
     id: "americana",
@@ -290,10 +283,10 @@ const CARD_POOL = [
     valid: ["side_control", "knee_on_belly"],
     cost: 2,
     chance: 65,
-    text: "Gain +2 Threat from top control",
+    text: "Win this Roll by submission",
     tags: ["submission", "joint", "top"],
     counters: ["recover"],
-    apply: (game) => addPlayerThreat(game, 2),
+    apply: () => {},
   },
   {
     id: "kimura_trap",
@@ -302,13 +295,10 @@ const CARD_POOL = [
     valid: ["bottom_guard", "top_half_guard", "side_control"],
     cost: 2,
     chance: 60,
-    text: "Gain +2 Threat and +1 Control",
+    text: "Win this Roll by submission",
     tags: ["submission", "joint"],
     counters: ["recover"],
-    apply: (game) => {
-      addPlayerThreat(game, 2);
-      changeControl(game, 1);
-    },
+    apply: () => {},
   },
   {
     id: "paper_cutter",
@@ -317,20 +307,20 @@ const CARD_POOL = [
     valid: ["side_control", "knee_on_belly"],
     cost: 3,
     chance: 60,
-    text: "Gain +3 Threat from side control",
+    text: "Win this Roll by submission",
     tags: ["submission", "choke", "top"],
     counters: ["recover"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 3)),
+    apply: () => {},
   },
   {
     id: "knee_belly",
     name: "Knee on Belly",
-    type: "Control",
+    type: "Advance",
     valid: ["side_control"],
     cost: 2,
     chance: 75,
     text: "+2 Score, move to Knee on Belly",
-    tags: ["control", "advance"],
+    tags: ["advance"],
     counters: ["recover"],
     apply: (game) => {
       scorePlayer(game, 2);
@@ -350,7 +340,6 @@ const CARD_POOL = [
     apply: (game) => {
       scorePlayer(game, 4);
       setPosition(game, "mount");
-      changeControl(game, 1);
     },
   },
   {
@@ -366,7 +355,6 @@ const CARD_POOL = [
     apply: (game) => {
       scorePlayer(game, 4);
       setPosition(game, "back_control");
-      changeControl(game, 1);
     },
   },
   {
@@ -376,10 +364,10 @@ const CARD_POOL = [
     valid: ["mount"],
     cost: 3,
     chance: 65,
-    text: "Gain +3 Threat",
+    text: "Win this Roll by submission",
     tags: ["submission", "joint", "top"],
     counters: ["recover"],
-    apply: (game) => addPlayerThreat(game, 3),
+    apply: () => {},
   },
   {
     id: "ezekiel_choke",
@@ -388,10 +376,10 @@ const CARD_POOL = [
     valid: ["mount"],
     cost: 2,
     chance: 65,
-    text: "Gain +3 Threat from Mount",
+    text: "Win this Roll by submission",
     tags: ["submission", "choke", "top"],
     counters: ["recover"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 3)),
+    apply: () => {},
   },
   {
     id: "rear_naked",
@@ -400,10 +388,10 @@ const CARD_POOL = [
     valid: ["back_control"],
     cost: 3,
     chance: 75,
-    text: "Gain +4 Threat",
+    text: "Win this Roll by submission",
     tags: ["submission", "choke"],
     counters: ["recover"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 4)),
+    apply: () => {},
   },
   {
     id: "bow_arrow",
@@ -412,10 +400,10 @@ const CARD_POOL = [
     valid: ["back_control"],
     cost: 3,
     chance: 70,
-    text: "Gain +4 Threat from Back Control",
+    text: "Win this Roll by submission",
     tags: ["submission", "choke"],
     counters: ["recover"],
-    apply: (game, card) => addPlayerThreat(game, rewardThreatBonus(game, card, 4)),
+    apply: () => {},
   },
   {
     id: "bridge_escape",
@@ -429,7 +417,6 @@ const CARD_POOL = [
     counters: ["submission", "control"],
     apply: (game) => {
       setPosition(game, "bottom_half_guard");
-      game.roll.opponentThreat = Math.max(0, game.roll.opponentThreat - 1);
     },
   },
   {
@@ -439,13 +426,11 @@ const CARD_POOL = [
     valid: ["opponent_mount", "opponent_back_control"],
     cost: 1,
     chance: 80,
-    text: "Explode to Bottom Guard, lose 1 Control",
+    text: "Explode to Bottom Guard",
     tags: ["escape", "spazzy"],
     counters: ["submission", "control"],
     apply: (game) => {
       setPosition(game, "bottom_guard");
-      changeControl(game, -1);
-      game.roll.opponentThreat = Math.max(0, game.roll.opponentThreat - 1);
     },
   },
   {
@@ -460,7 +445,6 @@ const CARD_POOL = [
     counters: ["control", "submission"],
     apply: (game) => {
       setPosition(game, "bottom_guard");
-      game.roll.opponentThreat = Math.max(0, game.roll.opponentThreat - 1);
     },
   },
   {
@@ -475,9 +459,243 @@ const CARD_POOL = [
     counters: ["control", "submission", "pass"],
     apply: (game) => {
       setPosition(game, "standing");
-      changeControl(game, -1);
       game.roll.playerStamina = clamp(game.roll.playerStamina + 1, 0, game.roll.playerMaxStamina);
     },
+  },
+  {
+    id: "smash_pass",
+    name: "Smash Pass",
+    type: "Pass",
+    valid: ["top_guard", "top_half_guard"],
+    cost: 3,
+    chance: 68,
+    text: "+3 Score, move to Side Control, opp loses 1 Stamina",
+    tags: ["pass", "pressure", "oldman"],
+    counters: ["sweep", "recover"],
+    apply: (game) => {
+      scorePlayer(game, 3);
+      setPosition(game, "side_control");
+      game.roll.opponentStamina = clamp(game.roll.opponentStamina - 1, 0, game.roll.opponentMaxStamina);
+    },
+  },
+  {
+    id: "chest_to_chest",
+    name: "Chest-to-Chest Hold",
+    type: "Advance",
+    valid: ["side_control", "mount"],
+    cost: 1,
+    chance: 85,
+    text: "+1 Score, drain 1 opponent Stamina",
+    tags: ["advance", "pressure", "oldman"],
+    counters: ["recover"],
+    apply: (game) => {
+      scorePlayer(game, 1);
+      game.roll.opponentStamina = clamp(game.roll.opponentStamina - 1, 0, game.roll.opponentMaxStamina);
+    },
+  },
+  {
+    id: "waiter_sweep",
+    name: "Waiter Sweep",
+    type: "Sweep",
+    valid: ["bottom_half_guard", "bottom_guard"],
+    cost: 2,
+    chance: 70,
+    text: "+2 Score, move to Top Half Guard",
+    tags: ["sweep", "inverted"],
+    counters: ["pass"],
+    apply: (game) => {
+      scorePlayer(game, 2);
+      setPosition(game, "top_half_guard");
+    },
+  },
+  {
+    id: "berimbolo",
+    name: "Berimbolo",
+    type: "Sweep",
+    valid: ["bottom_guard", "bottom_half_guard"],
+    cost: 3,
+    chance: 58,
+    text: "+4 Score, spin to Back Control",
+    tags: ["sweep", "inverted"],
+    counters: ["pass", "recover"],
+    apply: (game) => {
+      scorePlayer(game, 4);
+      setPosition(game, "back_control");
+    },
+  },
+  {
+    id: "inverted_triangle",
+    name: "Inverted Triangle",
+    type: "Submission",
+    valid: ["bottom_guard", "bottom_half_guard"],
+    cost: 3,
+    chance: 58,
+    text: "Win this Roll by submission",
+    tags: ["submission", "choke", "inverted"],
+    counters: ["pass"],
+    apply: () => {},
+  },
+  {
+    id: "imanari_roll",
+    name: "Imanari Roll",
+    type: "Takedown",
+    valid: ["standing"],
+    cost: 2,
+    chance: 55,
+    text: "Dive to Bottom Guard, draw 1 extra option",
+    tags: ["takedown", "leglock", "gamble"],
+    counters: ["takedown"],
+    apply: (game) => {
+      setPosition(game, "bottom_guard");
+      game.roll.nextHandBonus = Math.max(game.roll.nextHandBonus, 1);
+    },
+  },
+  {
+    id: "straight_ankle",
+    name: "Straight Ankle Lock",
+    type: "Leglock",
+    valid: ["bottom_guard", "top_half_guard", "bottom_half_guard"],
+    cost: 2,
+    chance: 62,
+    text: "Win this Roll by submission",
+    tags: ["submission", "leglock"],
+    counters: ["recover"],
+    apply: () => {},
+  },
+  {
+    id: "kneebar",
+    name: "Kneebar",
+    type: "Leglock",
+    valid: ["top_half_guard", "bottom_half_guard"],
+    cost: 3,
+    chance: 58,
+    text: "Win this Roll by submission",
+    tags: ["submission", "leglock"],
+    counters: ["recover"],
+    apply: () => {},
+  },
+  {
+    id: "toe_hold",
+    name: "Toe Hold",
+    type: "Leglock",
+    valid: ["top_half_guard", "side_control", "bottom_half_guard"],
+    cost: 2,
+    chance: 55,
+    text: "Win this Roll by submission",
+    tags: ["submission", "leglock"],
+    counters: ["recover"],
+    apply: () => {},
+  },
+  {
+    id: "backside_5050",
+    name: "Backside 50/50",
+    type: "Leglock",
+    valid: ["bottom_guard", "bottom_half_guard", "top_half_guard"],
+    cost: 2,
+    chance: 52,
+    text: "Win this Roll by submission, high risk",
+    tags: ["submission", "leglock", "gamble"],
+    counters: ["recover"],
+    apply: () => {},
+  },
+  {
+    id: "osoto_gari",
+    name: "Osoto Gari",
+    type: "Throw",
+    valid: ["standing"],
+    cost: 2,
+    chance: 65,
+    text: "+2 Score, move to Top Half Guard",
+    tags: ["takedown", "throw", "judo"],
+    counters: ["takedown"],
+    apply: (game) => {
+      scorePlayer(game, 2);
+      setPosition(game, "top_half_guard");
+    },
+  },
+  {
+    id: "uchi_mata",
+    name: "Uchi Mata",
+    type: "Throw",
+    valid: ["standing"],
+    cost: 3,
+    chance: 58,
+    text: "+2 Score, move to Top Guard",
+    tags: ["takedown", "throw", "judo"],
+    counters: ["takedown"],
+    apply: (game) => {
+      scorePlayer(game, 2);
+      setPosition(game, "top_guard");
+    },
+  },
+  {
+    id: "foot_sweep",
+    name: "Foot Sweep",
+    type: "Throw",
+    valid: ["standing"],
+    cost: 1,
+    chance: 72,
+    text: "+2 Score, move to Top Guard",
+    tags: ["takedown", "throw", "judo"],
+    counters: ["takedown"],
+    apply: (game) => {
+      scorePlayer(game, 2);
+      setPosition(game, "top_guard");
+    },
+  },
+  {
+    id: "collar_drag",
+    name: "Collar Drag",
+    type: "Takedown",
+    valid: ["standing", "bottom_guard"],
+    cost: 2,
+    chance: 68,
+    text: "+2 Score, move to Top Half Guard",
+    tags: ["takedown", "judo"],
+    counters: ["takedown", "pass"],
+    apply: (game) => {
+      scorePlayer(game, 2);
+      setPosition(game, "top_half_guard");
+    },
+  },
+  {
+    id: "snap_down",
+    name: "Snap Down",
+    type: "Takedown",
+    valid: ["standing"],
+    cost: 1,
+    chance: 78,
+    text: "Move to Top Half Guard, draw 1 extra option",
+    tags: ["takedown", "judo"],
+    counters: ["takedown"],
+    apply: (game) => {
+      setPosition(game, "top_half_guard");
+      game.roll.nextHandBonus = Math.max(game.roll.nextHandBonus, 1);
+    },
+  },
+  {
+    id: "loop_choke",
+    name: "Loop Choke",
+    type: "Submission",
+    valid: ["bottom_guard", "top_guard", "top_half_guard"],
+    cost: 2,
+    chance: 62,
+    text: "Win this Roll by submission",
+    tags: ["submission", "choke", "blackbelt"],
+    counters: ["pass", "recover"],
+    apply: () => {},
+  },
+  {
+    id: "wristlock",
+    name: "Invisible Wristlock",
+    type: "Submission",
+    valid: ["side_control", "mount", "back_control"],
+    cost: 1,
+    chance: 52,
+    text: "Win this Roll by submission",
+    tags: ["submission", "joint", "blackbelt"],
+    counters: ["recover"],
+    apply: () => {},
   },
   {
     id: "breathe",
@@ -499,40 +717,64 @@ const CARD_POOL = [
 
 const CARD_BY_ID = Object.fromEntries(CARD_POOL.map((card) => [card.id, card]));
 
-const OPPONENTS = [
-  {
-    name: "Scrappy White Belt",
-    intro: "Unpredictable, energetic, and easy to bait.",
-    defense: 0,
-    trait: "Reckless Pace",
-    intentBias: { takedown: 1.4, submission: 1.15, pass: 0.9, control: 0.75, recover: 0.7, sweep: 1.1, slow: 0.4 },
-  },
-  {
-    name: "Pressure Passer",
-    intro: "Wants top position and heavy control.",
+const DEFAULT_INTENT_BIAS = { takedown: 1, submission: 1, pass: 1, recover: 1, sweep: 1, slow: 1 };
+
+const OPPONENT_PROFILES = {
+  balanced_blue_belt: {
+    intro: "Balanced, technical, and happy to take whatever opening you give.",
     defense: 5,
-    trait: "Heavy Top Game",
-    intentBias: { takedown: 1.0, submission: 0.65, pass: 1.55, control: 1.35, recover: 1.0, sweep: 0.85, slow: 0.7 },
+    trait: "Well Rounded",
+    intentBias: { takedown: 1.05, submission: 0.95, pass: 1.05, recover: 1, sweep: 1, slow: 0.9 },
   },
-  {
-    name: "Calm Competitor",
-    intro: "Patient, defensive, and dangerous on points.",
+  spazzy_white_belt: {
+    intro: "Explosive, chaotic, and always one scramble away from trouble.",
+    defense: 0,
+    trait: "Spazzy Pace",
+    intentBias: { takedown: 1.5, submission: 1.2, pass: 0.85, recover: 0.75, sweep: 1.15, slow: 0.35 },
+  },
+  old_man_pressure: {
+    intro: "Slow, heavy, and deeply annoying once he gets on top.",
+    defense: 8,
+    trait: "Heavy Rounds",
+    intentBias: { takedown: 0.75, submission: 0.75, pass: 1.7, recover: 0.85, sweep: 0.75, slow: 1.35 },
+  },
+  inverted_guard_nerd: {
+    intro: "Happy to be upside down, hunting sweeps and weird submissions from bottom.",
+    defense: 4,
+    trait: "Comfortable Upside Down",
+    intentBias: { takedown: 0.55, submission: 1.35, pass: 0.75, recover: 1.15, sweep: 1.55, slow: 0.75 },
+  },
+  leg_lock_gambler: {
+    intro: "Lives for chaotic entries and sudden leg-lock finishes.",
+    defense: 2,
+    trait: "All In Ashi",
+    intentBias: { takedown: 1.05, submission: 1.7, pass: 0.65, recover: 0.8, sweep: 0.9, slow: 0.45 },
+  },
+  judo_grip_fighter: {
+    intro: "Wins the grip fight first, then throws people into awkward places.",
+    defense: 4,
+    trait: "Grip Advantage",
+    intentBias: { takedown: 1.75, submission: 0.7, pass: 0.8, recover: 0.85, sweep: 0.75, slow: 0.65 },
+  },
+  calm_black_belt: {
+    intro: "Patient, precise, and very hard to rush into a mistake.",
     defense: 10,
-    trait: "Composed Defense",
-    intentBias: { takedown: 0.9, submission: 0.85, pass: 1.05, control: 1.2, recover: 1.15, sweep: 0.9, slow: 1.35 },
+    antiSubmission: 15,
+    trait: "No Wasted Motion",
+    intentBias: { takedown: 0.8, submission: 1.15, pass: 1.05, recover: 1.25, sweep: 0.9, slow: 1.55 },
   },
-];
+};
 
 const REWARDS = [
   { id: "better_frames", name: "Better Frames", effect: "Escape cards cost 1 less Stamina." },
-  { id: "heavy_hips", name: "Heavy Hips", effect: "Gain +1 Control when reaching Side Control." },
-  { id: "sharp_chokes", name: "Sharp Chokes", effect: "Choke submissions gain +1 Threat." },
+  { id: "heavy_hips", name: "Heavy Hips", effect: "Pass cards cost 1 less Stamina." },
+  { id: "sharp_chokes", name: "Sharp Chokes", effect: "Choke submissions gain +10% chance." },
   { id: "pressure_game", name: "Pressure Game", effect: "Passing cards gain +10% chance." },
   { id: "calm_breathing", name: "Calm Breathing", effect: "Breathe restores +1 extra Stamina." },
   { id: "chain_wrestling", name: "Chain Wrestling", effect: "Failed takedowns draw 1 extra card next turn." },
   { id: "guard_retention", name: "Guard Retention", effect: "First pass attempt against you each Roll has -20% chance." },
-  { id: "submission_chain", name: "Submission Chain", effect: "Failed submissions keep +1 Threat." },
-  { id: "mat_awareness", name: "Mat Awareness", effect: "Start each Roll with +1 Control." },
+  { id: "submission_chain", name: "Submission Chain", effect: "Failed submissions draw 1 extra card next turn." },
+  { id: "mat_awareness", name: "Mat Awareness", effect: "First technique each Roll gains +10% chance." },
   { id: "competition_pace", name: "Competition Pace", effect: "Start each Roll with +2 Stamina." },
 ];
 
@@ -585,6 +827,89 @@ const SPAZZY_WHITE_BELT_DECK = [
   "breathe",
 ];
 
+const OLD_MAN_PRESSURE_DECK = [
+  "single_leg",
+  "sprawl",
+  "guillotine",
+  "pressure_pass",
+  "over_under_pass",
+  "stack_pass",
+  "smash_pass",
+  "crossface",
+  "chest_to_chest",
+  "knee_belly",
+  "mount_climb",
+  "americana",
+  "paper_cutter",
+  "ezekiel_choke",
+  "bridge_escape",
+  "recover_guard",
+  "breathe",
+];
+
+const INVERTED_GUARD_NERD_DECK = [
+  "pull_guard",
+  "waiter_sweep",
+  "berimbolo",
+  "hip_bump",
+  "scissor_sweep",
+  "triangle_choke",
+  "armbar_guard",
+  "inverted_triangle",
+  "kimura_trap",
+  "collar_choke_guard",
+  "recover_guard",
+  "wild_scramble",
+  "breathe",
+];
+
+const LEG_LOCK_GAMBLER_DECK = [
+  "imanari_roll",
+  "pull_guard",
+  "straight_ankle",
+  "kneebar",
+  "toe_hold",
+  "backside_5050",
+  "collar_drag",
+  "kimura_trap",
+  "wild_scramble",
+  "recover_guard",
+  "breathe",
+];
+
+const JUDO_GRIP_FIGHTER_DECK = [
+  "osoto_gari",
+  "uchi_mata",
+  "foot_sweep",
+  "collar_drag",
+  "snap_down",
+  "sprawl",
+  "guillotine",
+  "knee_cut",
+  "over_under_pass",
+  "americana",
+  "recover_guard",
+  "breathe",
+];
+
+const CALM_BLACK_BELT_DECK = [
+  "breathe",
+  "single_leg",
+  "sprawl",
+  "guillotine",
+  "recover_guard",
+  "knee_cut",
+  "pressure_pass",
+  "mount_climb",
+  "back_take",
+  "loop_choke",
+  "paper_cutter",
+  "wristlock",
+  "rear_naked",
+  "bow_arrow",
+  "ezekiel_choke",
+];
+
 const PLAYABLE_STYLES = [
   {
     id: "balanced_blue_belt",
@@ -604,9 +929,54 @@ const PLAYABLE_STYLES = [
     passiveText: "Start each Roll with +3 Stamina. Takedowns, escapes, and submissions gain +8% chance. Failed techniques burn 1 extra Stamina, but draw 1 extra option next turn.",
     deck: SPAZZY_WHITE_BELT_DECK,
   },
+  {
+    id: "old_man_pressure",
+    name: "Old Man Pressure",
+    badge: "Pressure",
+    description: "Slow, heavy, and deeply annoying once he gets on top.",
+    passiveName: "Heavy Rounds",
+    passiveText: "Pass and top advance cards gain +10% chance. Start each Roll with -1 Stamina, no natural Stamina recovery, and takedowns lose -5% chance.",
+    deck: OLD_MAN_PRESSURE_DECK,
+  },
+  {
+    id: "inverted_guard_nerd",
+    name: "Inverted Guard Nerd",
+    badge: "Guard",
+    description: "Happy to be upside down, hunting sweeps and weird submissions from bottom.",
+    passiveName: "Comfortable Upside Down",
+    passiveText: "From Bottom Guard or Bottom Half Guard, sweeps and submissions gain +10% chance. Takedowns lose -10% chance.",
+    deck: INVERTED_GUARD_NERD_DECK,
+  },
+  {
+    id: "leg_lock_gambler",
+    name: "Leg Lock Gambler",
+    badge: "Gamble",
+    description: "Lives for chaotic entries and sudden leg-lock finishes.",
+    passiveName: "All In Ashi",
+    passiveText: "Leglock submissions gain +15% chance. Failed leglock cards give up bad position.",
+    deck: LEG_LOCK_GAMBLER_DECK,
+  },
+  {
+    id: "judo_grip_fighter",
+    name: "Judo Grip Fighter",
+    badge: "Judo",
+    description: "Wins the grip fight first, then throws people into awkward places.",
+    passiveName: "Grip Advantage",
+    passiveText: "The first takedown or throw each Roll gains +20% chance. Failed throws cost 1 extra Stamina.",
+    deck: JUDO_GRIP_FIGHTER_DECK,
+  },
+  {
+    id: "calm_black_belt",
+    name: "Calm Black Belt",
+    badge: "Calm",
+    description: "Patient, precise, and very hard to rush into a mistake.",
+    passiveName: "No Wasted Motion",
+    passiveText: "After Breathe, your next technique gains +15% chance. Submission cards cost 1 less Stamina.",
+    deck: CALM_BLACK_BELT_DECK,
+  },
 ];
 
-const UNLOCKED_PREVIEW = ["Guard Player", "Pressure Passer", "Submission Hunter"];
+const UNLOCKED_PREVIEW = [];
 
 let game = createFreshGame();
 
@@ -615,6 +985,7 @@ function createFreshGame() {
     screen: "start",
     showHowTo: false,
     selectedStyle: null,
+    opponents: [],
     deck: [],
     rewards: [],
     currentRollIndex: 0,
@@ -640,6 +1011,7 @@ function chooseStyle(styleId = "balanced_blue_belt") {
   const style = getPlayableStyle(styleId);
   game.selectedStyle = style.id;
   game.deck = [...style.deck];
+  game.opponents = generateRunOpponents(style.id);
   game.currentRollIndex = 0;
   game.screen = "rollIntro";
   render();
@@ -648,7 +1020,7 @@ function chooseStyle(styleId = "balanced_blue_belt") {
 function startRoll() {
   const hasPace = hasReward(game, "competition_pace");
   const style = getCurrentStyle();
-  const styleStaminaBonus = style.id === "spazzy_white_belt" ? 3 : 0;
+  const styleStaminaBonus = getStyleStartStaminaBonus(style.id);
   const playerMaxStamina = 10 + (hasPace ? 2 : 0) + styleStaminaBonus;
   game.roll = {
     turn: 1,
@@ -659,16 +1031,16 @@ function startRoll() {
     opponentMaxStamina: 10,
     playerStamina: playerMaxStamina,
     opponentStamina: 10,
-    playerThreat: 0,
-    opponentThreat: 0,
-    control: hasReward(game, "mat_awareness") ? 1 : 0,
     position: "standing",
     intent: null,
     hand: [],
     log: "Touch a technique to start the roll.",
+    exchangeOutcome: "idle",
     firstTechniqueUsed: false,
     guardRetentionUsed: false,
     opponentTempo: false,
+    opponentSubmissionFinish: false,
+    calmFocus: false,
     nextHandBonus: 0,
     ended: false,
   };
@@ -685,6 +1057,32 @@ function getCurrentStyle() {
   return getPlayableStyle(game.selectedStyle);
 }
 
+function generateRunOpponents(selectedStyleId) {
+  const allOpponents = PLAYABLE_STYLES.map((style) => createOpponentFromStyle(style));
+  const nonMirrorOpponents = allOpponents.filter((opponent) => opponent.styleId !== selectedStyleId);
+  const pool = nonMirrorOpponents.length >= 3 ? nonMirrorOpponents : allOpponents;
+  return sample(pool, 3);
+}
+
+function createOpponentFromStyle(style) {
+  const profile = OPPONENT_PROFILES[style.id] || {};
+  return {
+    styleId: style.id,
+    name: style.name,
+    intro: profile.intro || style.description,
+    defense: profile.defense || 0,
+    antiSubmission: profile.antiSubmission || 0,
+    trait: profile.trait || style.passiveName,
+    intentBias: { ...DEFAULT_INTENT_BIAS, ...(profile.intentBias || {}) },
+  };
+}
+
+function getStyleStartStaminaBonus(styleId) {
+  if (styleId === "spazzy_white_belt") return 3;
+  if (styleId === "old_man_pressure") return -1;
+  return 0;
+}
+
 function nextTurnSetup() {
   if (!game.roll || game.roll.ended) return;
   game.roll.intent = generateIntent(game);
@@ -699,8 +1097,6 @@ function endRoll(result, reason) {
     reason,
     playerScore: game.roll.playerScore,
     opponentScore: game.roll.opponentScore,
-    playerThreat: game.roll.playerThreat,
-    opponentThreat: game.roll.opponentThreat,
     position: game.roll.position,
     rollNumber: game.currentRollIndex + 1,
   };
@@ -759,6 +1155,7 @@ function playCard(id) {
   const cost = getCardCost(game, card);
   if (game.roll.playerStamina < cost) {
     game.roll.log = "Not enough Stamina.";
+    game.roll.exchangeOutcome = "failed";
     render();
     return;
   }
@@ -768,16 +1165,18 @@ function playCard(id) {
   const success = rollPercent(finalChance);
   const countered = success && card.counters.includes(game.roll.intent.category);
   let message = "";
+  game.roll.exchangeOutcome = success ? "success" : "failed";
 
   if (success) {
-    card.apply(game, card);
-    message = successMessage(card);
-    if (game.roll.playerThreat >= 6) {
-      game.roll.log = "Submission Finish!";
+    if (card.tags.includes("submission")) {
+      game.roll.exchangeOutcome = "finish";
+      game.roll.log = `${card.name} lands. Submission finish.`;
       endRoll("win", "You Win by Submission");
       render();
       return;
     }
+    card.apply(game, card);
+    message = successMessage(card);
   } else {
     message = `Failed. ${card.name} does not land.`;
     if (getCurrentStyle().id === "spazzy_white_belt" && card.id !== "breathe") {
@@ -786,17 +1185,26 @@ function playCard(id) {
       game.roll.opponentTempo = true;
       message += " Spazzy scramble burns 1 Stamina and opens another option.";
     }
+    if (getCurrentStyle().id === "leg_lock_gambler" && card.tags.includes("leglock")) {
+      setPosition(game, "opponent_side_control");
+      message += " The leg-lock gamble gives up bad position.";
+    }
+    if (getCurrentStyle().id === "judo_grip_fighter" && card.tags.includes("throw")) {
+      game.roll.playerStamina = clamp(game.roll.playerStamina - 1, 0, game.roll.playerMaxStamina);
+      message += " Broken grips cost 1 extra Stamina.";
+    }
     if (hasReward(game, "chain_wrestling") && card.tags.includes("takedown")) {
       game.roll.nextHandBonus = 1;
       message += " Chain Wrestling gives an extra option next turn.";
     }
     if (hasReward(game, "submission_chain") && card.tags.includes("submission")) {
-      addPlayerThreat(game, 1);
-      message += " Submission Chain keeps +1 Threat.";
+      game.roll.nextHandBonus = 1;
+      message += " Submission Chain gives an extra option next turn.";
     }
   }
 
   game.roll.firstTechniqueUsed = true;
+  game.roll.calmFocus = getCurrentStyle().id === "calm_black_belt" && card.id === "breathe";
 
   if (!countered) {
     const opponentMessage = resolveOpponentIntent(game);
@@ -805,8 +1213,9 @@ function playCard(id) {
     message += " You shut down the opponent's plan.";
   }
 
-  if (game.roll.opponentThreat >= 6) {
-    game.roll.log = "Opponent locks the finish.";
+  if (game.roll.opponentSubmissionFinish) {
+    game.roll.exchangeOutcome = "danger";
+    game.roll.log = message;
     endRoll("loss", "You Lost by Submission");
     render();
     return;
@@ -837,16 +1246,13 @@ function finishByDecision() {
     endRoll("loss", "You Lost by Points");
     return;
   }
-  if (game.roll.control > 0) {
-    endRoll("win", "Referee Decision");
-    return;
-  }
-  endRoll("loss", "Referee Decision");
+  endRoll("loss", "You Lost by Decision");
 }
 
 function recoverAfterTurn(gameRef) {
   const roll = gameRef.roll;
-  roll.playerStamina = clamp(roll.playerStamina + 1, 0, roll.playerMaxStamina);
+  const playerRecovery = getCurrentStyle().id === "old_man_pressure" ? 0 : 1;
+  roll.playerStamina = clamp(roll.playerStamina + playerRecovery, 0, roll.playerMaxStamina);
   roll.opponentStamina = clamp(roll.opponentStamina + 1, 0, roll.opponentMaxStamina);
 }
 
@@ -930,7 +1336,7 @@ function getIntentOptionsForPosition(position) {
   if (position === "bottom_guard" || position === "bottom_half_guard") {
     return [
       { category: "pass", text: "Opponent is trying to pass.", weight: 4 },
-      { category: "control", text: "Opponent is settling pressure.", weight: 2 },
+      { category: "slow", text: "Opponent is settling pressure.", weight: 2 },
       { category: "submission", text: "Opponent is hunting a submission.", weight: 1 },
     ];
   }
@@ -948,7 +1354,7 @@ function getIntentOptionsForPosition(position) {
     ];
   }
   return [
-    { category: "control", text: "Opponent is settling pressure.", weight: 3 },
+    { category: "slow", text: "Opponent is settling pressure.", weight: 3 },
     { category: "submission", text: "Opponent is hunting a submission.", weight: 3 },
     { category: "pass", text: "Opponent is trying to pass.", weight: 1 },
   ];
@@ -958,6 +1364,7 @@ function resolveOpponentIntent(gameRef) {
   const roll = gameRef.roll;
   const opponent = getCurrentOpponent();
   let chance = 58 + opponent.defense;
+  if (roll.intent.category === "submission") chance -= 25;
   if (roll.opponentStamina <= 2) chance -= 18;
   if (roll.opponentTempo) chance += 12;
   roll.opponentTempo = false;
@@ -982,18 +1389,12 @@ function resolveOpponentIntent(gameRef) {
     case "pass":
       scoreOpponent(gameRef, 3);
       setPosition(gameRef, "opponent_side_control");
-      changeControl(gameRef, -1);
       return "Opponent passes your guard.";
-    case "control":
-      changeControl(gameRef, -1);
-      addOpponentThreat(gameRef, 1);
-      return "Opponent settles heavy pressure.";
     case "submission":
-      addOpponentThreat(gameRef, positionThreatValue(roll.position));
-      return "Opponent builds submission danger.";
+      roll.opponentSubmissionFinish = true;
+      return "Opponent catches a submission.";
     case "recover":
       setPosition(gameRef, recoveryPositionFrom(roll.position));
-      changeControl(gameRef, -1);
       return "Opponent recovers space.";
     case "sweep":
       scoreOpponent(gameRef, 2);
@@ -1005,13 +1406,6 @@ function resolveOpponentIntent(gameRef) {
     default:
       return "";
   }
-}
-
-function positionThreatValue(position) {
-  if (position === "opponent_back_control") return 4;
-  if (position === "opponent_mount") return 3;
-  if (position === "bottom_guard") return 2;
-  return 1;
 }
 
 function recoveryPositionFrom(position) {
@@ -1026,7 +1420,9 @@ function recoveryPositionFrom(position) {
 function getCardCost(gameRef, card) {
   let cost = card.cost;
   if (getCurrentStyle().id === "balanced_blue_belt" && !gameRef.roll.firstTechniqueUsed) cost -= 1;
+  if (getCurrentStyle().id === "calm_black_belt" && card.tags.includes("submission")) cost -= 1;
   if (hasReward(gameRef, "better_frames") && card.tags.includes("escape")) cost -= 1;
+  if (hasReward(gameRef, "heavy_hips") && card.tags.includes("pass")) cost -= 1;
   return Math.max(0, cost);
 }
 
@@ -1037,8 +1433,17 @@ function getCardChance(gameRef, card) {
   if (stamina >= 7) chance += 5;
   if (stamina <= 2) chance -= 20;
   if (getCurrentStyle().id === "spazzy_white_belt" && (card.tags.includes("takedown") || card.tags.includes("escape") || card.tags.includes("submission"))) chance += 8;
+  if (getCurrentStyle().id === "old_man_pressure" && (card.tags.includes("pass") || (card.tags.includes("advance") && ["side_control", "knee_on_belly", "mount"].includes(gameRef.roll.position)))) chance += 10;
+  if (getCurrentStyle().id === "old_man_pressure" && card.tags.includes("takedown")) chance -= 5;
+  if (getCurrentStyle().id === "inverted_guard_nerd" && ["bottom_guard", "bottom_half_guard"].includes(gameRef.roll.position) && (card.tags.includes("sweep") || card.tags.includes("submission"))) chance += 10;
+  if (getCurrentStyle().id === "inverted_guard_nerd" && card.tags.includes("takedown")) chance -= 10;
+  if (getCurrentStyle().id === "leg_lock_gambler" && card.tags.includes("leglock") && card.tags.includes("submission")) chance += 15;
+  if (getCurrentStyle().id === "judo_grip_fighter" && !gameRef.roll.firstTechniqueUsed && (card.tags.includes("throw") || card.tags.includes("takedown"))) chance += 20;
+  if (getCurrentStyle().id === "calm_black_belt" && gameRef.roll.calmFocus && card.id !== "breathe") chance += 15;
+  if (hasReward(gameRef, "mat_awareness") && !gameRef.roll.firstTechniqueUsed) chance += 10;
   if (hasReward(gameRef, "pressure_game") && card.tags.includes("pass")) chance += 10;
-  if (getCurrentOpponent().name === "Calm Competitor" && card.tags.includes("submission")) chance -= 20;
+  if (hasReward(gameRef, "sharp_chokes") && card.tags.includes("choke")) chance += 10;
+  if (card.tags.includes("submission")) chance -= getCurrentOpponent().antiSubmission || 0;
   chance -= getCurrentOpponent().defense;
   return clamp(chance, 5, 95);
 }
@@ -1061,25 +1466,8 @@ function setPosition(gameRef, position) {
   gameRef.favoritePositions[position] = (gameRef.favoritePositions[position] || 0) + 1;
 }
 
-function changeControl(gameRef, amount) {
-  gameRef.roll.control = clamp(gameRef.roll.control + amount, 0, 3);
-}
-
-function addPlayerThreat(gameRef, amount) {
-  gameRef.roll.playerThreat = clamp(gameRef.roll.playerThreat + amount, 0, 6);
-}
-
-function addOpponentThreat(gameRef, amount) {
-  gameRef.roll.opponentThreat = clamp(gameRef.roll.opponentThreat + amount, 0, 6);
-}
-
 function applyHeavyHips(gameRef) {
-  if (hasReward(gameRef, "heavy_hips")) changeControl(gameRef, 1);
-}
-
-function rewardThreatBonus(gameRef, card, base) {
-  if (hasReward(gameRef, "sharp_chokes") && card.tags.includes("choke")) return base + 1;
-  return base;
+  return gameRef;
 }
 
 function hasReward(gameRef, id) {
@@ -1087,11 +1475,13 @@ function hasReward(gameRef, id) {
 }
 
 function getCurrentOpponent() {
-  return OPPONENTS[game.currentRollIndex] || OPPONENTS[OPPONENTS.length - 1];
+  if (!game.opponents.length && game.selectedStyle) {
+    game.opponents = generateRunOpponents(game.selectedStyle);
+  }
+  return game.opponents[game.currentRollIndex] || game.opponents[game.opponents.length - 1] || createOpponentFromStyle(PLAYABLE_STYLES[0]);
 }
 
 function successMessage(card) {
-  if (card.tags.includes("submission")) return `${card.name} builds Threat.`;
   if (card.tags.includes("recovery")) return "You reset your breathing.";
   return `Success! ${card.name} lands.`;
 }
@@ -1110,6 +1500,7 @@ function getRunWon() {
 function render() {
   const app = document.querySelector("#app");
   if (!app) return;
+  app.className = game.screen === "combat" ? "app-shell app-shell-combat" : "app-shell";
   app.innerHTML = renderScreen();
 }
 
@@ -1319,8 +1710,8 @@ function renderHowToModal() {
       <section class="modal-card">
         <h2>How to Play</h2>
         <ul class="tutorial-list">
-          <li>Win by points or submission.</li>
-          <li>Better positions unlock stronger techniques.</li>
+          <li>Score by landing takedowns, sweeps, passes, and advances.</li>
+          <li>Land any submission card to win the Roll immediately.</li>
           <li>Watch the opponent intent before choosing a card.</li>
         </ul>
         <button class="primary-button" data-action="close-how-to">Got It</button>
@@ -1341,12 +1732,12 @@ function renderStyleSelect() {
       <div class="style-options">
         ${PLAYABLE_STYLES.map((style) => renderStyleCard(style)).join("")}
       </div>
-      <div class="pixel-panel">
+      ${UNLOCKED_PREVIEW.length ? `<div class="pixel-panel">
         <p class="eyebrow">Coming Soon</p>
         <div class="deck-list">
           ${UNLOCKED_PREVIEW.map((name) => `<div class="locked-style"><span>${name}</span><span>Locked</span></div>`).join("")}
         </div>
-      </div>
+      </div>` : ""}
     </section>
   `;
 }
@@ -1381,6 +1772,7 @@ function renderRollIntro() {
         <p class="eyebrow">${rollLabel}</p>
         <h1 class="screen-title">${opponent.name}</h1>
         <p class="body-copy">${opponent.intro}</p>
+        <p class="body-copy"><strong>Trait:</strong> ${opponent.trait}</p>
         <div class="mat-stage">
           ${renderSpriteScene("standing")}
         </div>
@@ -1408,42 +1800,49 @@ function renderCombat() {
     <section class="screen combat-screen">
       ${renderScoreboard(roll)}
       <div class="combat-main">
-        <section class="intent-panel">
-          <strong>${opponent.name}</strong>
-          <p>Intent: ${roll.intent.text.replace("Opponent is ", "")}</p>
-        </section>
-        <section class="position-panel">
-          <strong>Current Position</strong>
-          <p>${position.label}</p>
-        </section>
-        <section class="combat-stats-panel">
-          <div>
-            <span>Control</span>
-            <strong>${roll.control}/3</strong>
-          </div>
-          <div>
-            <span>Your Threat</span>
-            <strong>${roll.playerThreat}/6</strong>
-          </div>
-          <div>
-            <span>Opp Threat</span>
-            <strong>${roll.opponentThreat}/6</strong>
-          </div>
-        </section>
-        <div class="mat-stage ${roll.playerThreat >= 5 || roll.opponentThreat >= 5 ? "threat-high" : ""}">
+        <div class="match-context">
+          <section class="intent-panel">
+            <strong>${opponent.name}</strong>
+            <p>Intent: ${roll.intent.text.replace("Opponent is ", "")}</p>
+          </section>
+          <section class="position-panel">
+            <strong>Position</strong>
+            <p>${position.label}</p>
+          </section>
+        </div>
+        <div class="mat-stage">
           ${renderSpriteScene(roll.position)}
         </div>
-        <section class="result-panel ${roll.log === "Touch a technique to start the roll." ? "idle" : "active"}">
-          <strong>${roll.log === "Touch a technique to start the roll." ? "Ready" : "Last Exchange"}</strong>
-          <p>${roll.log}</p>
-        </section>
+        ${renderExchangePanel(roll)}
       </div>
-      <section class="hand" aria-label="Technique cards">
+      <section class="hand hand-size-${roll.hand.length}" aria-label="Technique cards">
         ${roll.hand.length ? roll.hand.map((card) => renderTechniqueCard(card)).join("") : `<div class="empty-note">No clean technique. Breathe and reset.</div>`}
       </section>
       ${game.rollSummary ? renderRollSummaryModal() : ""}
     </section>
   `;
+}
+
+function renderExchangePanel(roll) {
+  const state = getExchangeState(roll);
+  return `
+    <section class="result-panel ${state.className}">
+      <div class="result-head">
+        <strong>${state.title}</strong>
+        ${state.badge ? `<span class="exchange-badge">${state.badge}</span>` : ""}
+      </div>
+      <p>${roll.log}</p>
+    </section>
+  `;
+}
+
+function getExchangeState(roll) {
+  const outcome = roll.exchangeOutcome || "idle";
+  if (outcome === "success") return { className: "active success", title: "Last Exchange", badge: "Success" };
+  if (outcome === "failed") return { className: "active failed", title: "Last Exchange", badge: "Failed" };
+  if (outcome === "finish") return { className: "active finish", title: "Last Exchange", badge: "Finish" };
+  if (outcome === "danger") return { className: "active danger", title: "Last Exchange", badge: "Danger" };
+  return { className: "idle", title: "Ready", badge: "" };
 }
 
 function renderRollSummaryModal() {
@@ -1462,7 +1861,6 @@ function renderRollSummaryModal() {
           <div><span>Opp</span><strong>${summary.opponentScore}</strong></div>
         </div>
         <div class="summary-meta">
-          <span>Threat ${summary.playerThreat} - ${summary.opponentThreat}</span>
           <span>${POSITIONS[summary.position]?.label || "Standing"}</span>
         </div>
         <button class="primary-button" data-action="continue-roll-summary">${button}</button>
@@ -1505,6 +1903,7 @@ function renderTechniqueCard(card) {
   const cost = getCardCost(game, card);
   const disabled = game.roll.playerStamina < cost;
   const chance = getCardChance(game, card);
+  const text = getCardRulesText(card);
   return `
     <button class="card" data-card="${card.id}" ${disabled ? "disabled" : ""}>
       <div class="card-head">
@@ -1512,9 +1911,23 @@ function renderTechniqueCard(card) {
         <span class="card-title">${card.name}</span>
         <span class="card-cost">${cost}</span>
       </div>
-      <div class="card-body">${card.text}<br />Chance ${chance}%</div>
+      <div class="card-body">${text}<br />Chance ${chance}%</div>
     </button>
   `;
+}
+
+function getCardRulesText(card) {
+  if (card.tags.includes("submission")) return "Win this Roll by submission";
+  const simplified = {
+    pull_guard: "Move to Bottom Guard",
+    pressure_pass: "+3 Score, move to Side Control",
+    over_under_pass: "+3 Score, move to Side Control",
+    leg_drag: "+3 Score, move to Side Control",
+    crossface: "+1 Score, hold Side Control",
+    panic_bridge: "Explode to Bottom Guard",
+    wild_scramble: "Scramble to Standing, gain +1 Stamina",
+  };
+  return simplified[card.id] || card.text;
 }
 
 function renderReward() {
