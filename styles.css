@@ -1,0 +1,1311 @@
+:root {
+  color-scheme: dark;
+  --ink: #f4f0d8;
+  --muted: #b9c3bd;
+  --dark: #142326;
+  --panel: #203237;
+  --panel-2: #2b4545;
+  --line: #0d1618;
+  --mat: #1f756b;
+  --mat-deep: #174f50;
+  --blue: #4aa7ff;
+  --red: #f06f5f;
+  --gold: #e6bd55;
+  --purple: #a77cff;
+  --green: #78c878;
+  --yellow: #ead96b;
+  --cyan: #65d8e8;
+  --orange: #ff9e5c;
+  --gray: #b8bebc;
+  --white: #fff7db;
+  --shadow: rgba(4, 9, 10, 0.5);
+  font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(315deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%) 0 0 / 16px 16px,
+    #101b1f;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100vw, 430px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: stretch;
+}
+
+.screen {
+  width: 100%;
+  min-height: calc(100svh - 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.combat-screen {
+  gap: 8px;
+}
+
+.screen.centered {
+  justify-content: center;
+}
+
+.pixel-panel,
+.scoreboard,
+.card,
+.choice-card,
+.mat-stage,
+.modal-card {
+  border: 3px solid var(--line);
+  box-shadow: 0 5px 0 var(--line), 0 12px 28px var(--shadow);
+}
+
+.pixel-panel {
+  background: var(--panel);
+  padding: 14px;
+}
+
+.hero-mat {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.12) 49% 51%, transparent 51%),
+    linear-gradient(0deg, transparent 49%, rgba(255, 255, 255, 0.1) 49% 51%, transparent 51%),
+    radial-gradient(circle at 50% 50%, rgba(244, 240, 216, 0.12), transparent 34%),
+    var(--mat);
+}
+
+.hero-mat::before,
+.hero-mat::after {
+  content: "";
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border: 5px solid rgba(255, 255, 255, 0.16);
+  image-rendering: pixelated;
+}
+
+.hero-mat::before {
+  left: 22px;
+  top: 24px;
+  border-color: rgba(74, 167, 255, 0.4);
+}
+
+.hero-mat::after {
+  right: 22px;
+  bottom: 24px;
+  border-color: rgba(240, 111, 95, 0.42);
+}
+
+.title-lockup {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  text-shadow: 0 4px 0 var(--line);
+}
+
+.game-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 15vw, 4.8rem);
+  line-height: 0.9;
+}
+
+.tagline {
+  max-width: 270px;
+  margin: 12px auto 0;
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.button-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.primary-button,
+.secondary-button,
+.small-button {
+  width: 100%;
+  min-height: 48px;
+  border: 3px solid var(--line);
+  color: var(--dark);
+  background: var(--gold);
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--line);
+  touch-action: manipulation;
+}
+
+.secondary-button {
+  background: var(--white);
+}
+
+.small-button {
+  min-height: 38px;
+  font-size: 0.82rem;
+}
+
+.primary-button:active,
+.secondary-button:active,
+.small-button:active,
+.choice-card:active,
+.card:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.ghost-button {
+  background: #607071;
+  color: var(--ink);
+  opacity: 0.74;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.screen-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 8vw, 2.25rem);
+  line-height: 1;
+  text-shadow: 0 3px 0 var(--line);
+}
+
+.body-copy {
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.style-card {
+  display: grid;
+  gap: 12px;
+}
+
+.style-options {
+  display: grid;
+  gap: 12px;
+}
+
+.spazzy-card {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 158, 92, 0.08) 0 8px, transparent 8px 16px),
+    var(--panel);
+}
+
+.spazzy-card .badge {
+  background: var(--orange);
+}
+
+.badge {
+  width: fit-content;
+  padding: 6px 8px;
+  border: 2px solid var(--line);
+  background: var(--blue);
+  color: var(--dark);
+  font-size: 0.77rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.deck-list,
+.stat-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.style-card .deck-list {
+  max-height: 168px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.deck-list li,
+.stat-list li,
+.locked-style {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 2px solid rgba(13, 22, 24, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.locked-style {
+  color: var(--muted);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+  align-items: center;
+  background: #111d21;
+  padding: 8px;
+}
+
+.combat-screen .scoreboard {
+  padding: 6px;
+}
+
+.score-side {
+  display: grid;
+  gap: 4px;
+}
+
+.score-side.right {
+  text-align: right;
+}
+
+.score-name {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.score-number {
+  font-size: 1.55rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.combat-screen .score-number {
+  font-size: 1.35rem;
+}
+
+.score-number.blue {
+  color: var(--blue);
+}
+
+.score-number.red {
+  color: var(--red);
+}
+
+.turn-pill {
+  padding: 7px 8px;
+  border: 2px solid var(--line);
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 900;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meter-line {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.combat-screen .meter-line {
+  font-size: 0.68rem;
+}
+
+.score-side.right .meter-line {
+  justify-content: flex-end;
+}
+
+.pip-row {
+  display: flex;
+  gap: 2px;
+}
+
+.pip {
+  width: 7px;
+  height: 9px;
+  border: 1px solid var(--line);
+  background: #334347;
+}
+
+.combat-screen .pip {
+  width: 6px;
+  height: 8px;
+}
+
+.pip.on.blue {
+  background: var(--blue);
+}
+
+.pip.on.red {
+  background: var(--red);
+}
+
+.combat-main {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+}
+
+.intent-panel,
+.position-panel,
+.result-panel {
+  padding: 10px;
+  border: 3px solid var(--line);
+  background: var(--panel);
+}
+
+.combat-screen .intent-panel,
+.combat-screen .position-panel,
+.combat-screen .result-panel {
+  padding: 8px;
+}
+
+.intent-panel strong,
+.position-panel strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.intent-panel p,
+.position-panel p,
+.result-panel p {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.mat-stage {
+  min-height: 136px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(255, 255, 255, 0.12) 48% 52%, transparent 52%),
+    linear-gradient(0deg, transparent 48%, rgba(255, 255, 255, 0.09) 48% 52%, transparent 52%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 6px, transparent 6px 12px),
+    var(--mat);
+}
+
+.combat-screen .mat-stage {
+  min-height: 118px;
+}
+
+.mat-stage.threat-high {
+  box-shadow: 0 5px 0 var(--line), 0 0 0 4px rgba(167, 124, 255, 0.32), 0 12px 28px var(--shadow);
+}
+
+.mat-label {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: rgba(255, 247, 219, 0.88);
+  text-transform: uppercase;
+}
+
+.position-photo-frame {
+  width: min(100%, 232px);
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--line);
+  background: #fffaf0;
+  box-shadow: 0 4px 0 rgba(13, 22, 24, 0.8);
+  overflow: hidden;
+}
+
+.combat-screen .position-photo-frame {
+  width: min(100%, 218px);
+}
+
+.position-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.position-art {
+  width: min(100%, 226px);
+  height: 118px;
+  overflow: visible;
+  image-rendering: auto;
+}
+
+.combat-screen .position-art {
+  height: 104px;
+}
+
+.art-mat-line {
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.art-figure {
+  filter: drop-shadow(0 5px 0 rgba(13, 22, 24, 0.68));
+}
+
+.limb-outline,
+.hook-outline {
+  stroke: var(--line);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.figure-limb,
+.hook-path {
+  stroke: #fff4d5;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.hook-path {
+  stroke-width: 10;
+}
+
+.figure-body {
+  fill: #fff4d5;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.figure-head {
+  fill: #d8a06f;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.figure-eye {
+  fill: var(--line);
+}
+
+.figure-belt {
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+.pressure-band,
+.knee-marker {
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.pressure-band {
+  opacity: 0.88;
+}
+
+.chest-strap {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.sprite-scene {
+  width: 190px;
+  height: 92px;
+  position: relative;
+  image-rendering: pixelated;
+}
+
+.combat-screen .sprite-scene {
+  transform: scale(0.92);
+}
+
+.grappler {
+  --belt-color: var(--blue);
+  --gi-main: #fff4d5;
+  --gi-shade: #d8d0b9;
+  --skin: #d8a06f;
+  position: absolute;
+  width: 46px;
+  height: 68px;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 4px 0 rgba(13, 22, 24, 0.8));
+}
+
+.grappler.opponent {
+  --belt-color: var(--red);
+}
+
+.pixel-head,
+.pixel-body,
+.pixel-belt,
+.pixel-arm,
+.pixel-leg {
+  position: absolute;
+  display: block;
+  border: 3px solid var(--line);
+  image-rendering: pixelated;
+}
+
+.pixel-head {
+  width: 18px;
+  height: 16px;
+  left: 14px;
+  top: 0;
+  background: var(--skin);
+  box-shadow: inset 0 -4px 0 rgba(81, 46, 32, 0.28);
+}
+
+.pixel-head::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  background: var(--line);
+  box-shadow: 7px 0 0 var(--line);
+}
+
+.pixel-body {
+  width: 30px;
+  height: 30px;
+  left: 8px;
+  top: 17px;
+  background:
+    linear-gradient(90deg, transparent 44%, rgba(13, 22, 24, 0.45) 44% 56%, transparent 56%),
+    var(--gi-main);
+  box-shadow: inset -6px -5px 0 var(--gi-shade);
+}
+
+.pixel-belt {
+  width: 34px;
+  height: 7px;
+  left: 6px;
+  top: 36px;
+  background: var(--belt-color);
+  z-index: 3;
+}
+
+.pixel-arm {
+  width: 10px;
+  height: 28px;
+  top: 20px;
+  background: var(--gi-main);
+  box-shadow: inset 0 -6px 0 var(--gi-shade);
+}
+
+.arm-left {
+  left: 0;
+  transform: rotate(12deg);
+}
+
+.arm-right {
+  right: 0;
+  transform: rotate(-12deg);
+}
+
+.pixel-leg {
+  width: 12px;
+  height: 28px;
+  top: 43px;
+  background: var(--gi-main);
+  box-shadow: inset 0 -7px 0 var(--gi-shade);
+}
+
+.leg-left {
+  left: 9px;
+  transform: rotate(6deg);
+}
+
+.leg-right {
+  right: 9px;
+  transform: rotate(-6deg);
+}
+
+.grappler.player {
+  left: 30px;
+  top: 10px;
+  z-index: 2;
+}
+
+.grappler.opponent {
+  right: 30px;
+  top: 10px;
+  z-index: 2;
+}
+
+.sprite-scene.pos-standing .player {
+  transform: rotate(90deg);
+}
+
+.sprite-scene.pos-standing .opponent {
+  transform: rotate(-90deg);
+}
+
+.sprite-scene.pos-bottom_guard .player,
+.sprite-scene.pos-bottom_half_guard .player {
+  left: 58px;
+  top: 36px;
+  transform: rotate(90deg) scale(0.92);
+  z-index: 1;
+}
+
+.sprite-scene.pos-bottom_guard .opponent,
+.sprite-scene.pos-bottom_half_guard .opponent {
+  right: 58px;
+  top: 16px;
+  transform: rotate(-90deg) scale(0.96);
+  z-index: 3;
+}
+
+.sprite-scene.pos-top_guard .player,
+.sprite-scene.pos-top_half_guard .player {
+  left: 58px;
+  top: 16px;
+  transform: rotate(90deg) scale(0.96);
+  z-index: 3;
+}
+
+.sprite-scene.pos-top_guard .opponent,
+.sprite-scene.pos-top_half_guard .opponent {
+  right: 58px;
+  top: 36px;
+  transform: rotate(-90deg) scale(0.92);
+  z-index: 1;
+}
+
+.sprite-scene.pos-side_control .player {
+  left: 76px;
+  top: 10px;
+  transform: rotate(0deg) scale(0.96);
+  z-index: 3;
+}
+
+.sprite-scene.pos-side_control .opponent {
+  left: 76px;
+  top: 34px;
+  transform: rotate(90deg) scale(0.92);
+  z-index: 1;
+}
+
+.sprite-scene.pos-knee_on_belly .player {
+  left: 72px;
+  top: 4px;
+  transform: rotate(0deg) scale(0.94);
+  z-index: 3;
+}
+
+.sprite-scene.pos-knee_on_belly .opponent {
+  left: 80px;
+  top: 40px;
+  transform: rotate(90deg) scale(0.9);
+  z-index: 1;
+}
+
+.sprite-scene.pos-mount .player {
+  left: 72px;
+  top: 4px;
+  transform: rotate(0deg) scale(0.96);
+  z-index: 4;
+}
+
+.sprite-scene.pos-mount .opponent {
+  left: 72px;
+  top: 30px;
+  transform: rotate(0deg) scale(0.94);
+  z-index: 1;
+}
+
+.sprite-scene.pos-back_control .player {
+  left: 68px;
+  top: 6px;
+  transform: rotate(0deg) scale(0.96);
+  z-index: 4;
+}
+
+.sprite-scene.pos-back_control .opponent {
+  left: 78px;
+  top: 24px;
+  transform: rotate(0deg) scale(0.9);
+  z-index: 2;
+}
+
+.sprite-scene.pos-opponent_side_control .player {
+  left: 78px;
+  top: 34px;
+  transform: rotate(90deg) scale(0.9);
+  z-index: 1;
+}
+
+.sprite-scene.pos-opponent_side_control .opponent {
+  left: 76px;
+  top: 10px;
+  transform: rotate(0deg) scale(0.96);
+  z-index: 3;
+}
+
+.sprite-scene.pos-opponent_mount .player,
+.sprite-scene.pos-opponent_back_control .player {
+  left: 76px;
+  top: 32px;
+  transform: rotate(0deg) scale(0.9);
+  z-index: 1;
+}
+
+.sprite-scene.pos-opponent_mount .opponent,
+.sprite-scene.pos-opponent_back_control .opponent {
+  left: 70px;
+  top: 4px;
+  transform: rotate(0deg) scale(0.96);
+  z-index: 4;
+}
+
+.sprite-scene.pos-bottom_guard .player .leg-left,
+.sprite-scene.pos-bottom_guard .player .leg-right,
+.sprite-scene.pos-top_guard .opponent .leg-left,
+.sprite-scene.pos-top_guard .opponent .leg-right {
+  top: 40px;
+}
+
+.sprite-scene.pos-side_control .player .arm-left,
+.sprite-scene.pos-side_control .player .arm-right,
+.sprite-scene.pos-opponent_side_control .opponent .arm-left,
+.sprite-scene.pos-opponent_side_control .opponent .arm-right {
+  height: 34px;
+}
+
+.sprite-scene::before,
+.sprite-scene::after {
+  content: "";
+  position: absolute;
+  display: none;
+  border: 3px solid var(--line);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.sprite-scene.pos-bottom_guard::before,
+.sprite-scene.pos-bottom_guard::after {
+  display: block;
+  width: 12px;
+  height: 42px;
+  top: 24px;
+  background: var(--blue);
+  z-index: 4;
+}
+
+.sprite-scene.pos-bottom_guard::before {
+  left: 73px;
+  transform: rotate(34deg);
+}
+
+.sprite-scene.pos-bottom_guard::after {
+  right: 73px;
+  transform: rotate(-34deg);
+}
+
+.sprite-scene.pos-top_guard::before,
+.sprite-scene.pos-top_guard::after {
+  display: block;
+  width: 12px;
+  height: 42px;
+  top: 24px;
+  background: var(--red);
+  z-index: 4;
+}
+
+.sprite-scene.pos-top_guard::before {
+  left: 73px;
+  transform: rotate(34deg);
+}
+
+.sprite-scene.pos-top_guard::after {
+  right: 73px;
+  transform: rotate(-34deg);
+}
+
+.sprite-scene.pos-bottom_half_guard::before,
+.sprite-scene.pos-top_half_guard::before {
+  display: block;
+  width: 14px;
+  height: 46px;
+  top: 24px;
+  left: 85px;
+  background: var(--blue);
+  transform: rotate(28deg);
+  z-index: 4;
+}
+
+.sprite-scene.pos-top_half_guard::before {
+  background: var(--red);
+}
+
+.sprite-scene.pos-side_control::before,
+.sprite-scene.pos-opponent_side_control::before {
+  display: block;
+  width: 68px;
+  height: 14px;
+  left: 61px;
+  top: 43px;
+  background: var(--blue);
+  opacity: 0.9;
+  transform: rotate(0deg);
+  z-index: 5;
+}
+
+.sprite-scene.pos-opponent_side_control::before {
+  background: var(--red);
+}
+
+.sprite-scene.pos-knee_on_belly::before {
+  display: block;
+  width: 20px;
+  height: 20px;
+  left: 88px;
+  top: 46px;
+  background: var(--blue);
+  z-index: 5;
+}
+
+.sprite-scene.pos-mount::before,
+.sprite-scene.pos-opponent_mount::before {
+  display: block;
+  width: 78px;
+  height: 42px;
+  left: 56px;
+  top: 38px;
+  border-color: var(--blue);
+  background: transparent;
+  z-index: 3;
+}
+
+.sprite-scene.pos-opponent_mount::before {
+  border-color: var(--red);
+}
+
+.sprite-scene.pos-back_control::before,
+.sprite-scene.pos-back_control::after,
+.sprite-scene.pos-opponent_back_control::before,
+.sprite-scene.pos-opponent_back_control::after {
+  display: block;
+  width: 12px;
+  height: 36px;
+  top: 48px;
+  background: var(--blue);
+  z-index: 5;
+}
+
+.sprite-scene.pos-back_control::before {
+  left: 71px;
+  transform: rotate(18deg);
+}
+
+.sprite-scene.pos-back_control::after {
+  right: 71px;
+  transform: rotate(-18deg);
+}
+
+.sprite-scene.pos-opponent_back_control::before,
+.sprite-scene.pos-opponent_back_control::after {
+  background: var(--red);
+}
+
+.sprite-scene.pos-opponent_back_control::before {
+  left: 71px;
+  transform: rotate(18deg);
+}
+
+.sprite-scene.pos-opponent_back_control::after {
+  right: 71px;
+  transform: rotate(-18deg);
+}
+
+.sprite-scene.pos-bottom_guard .player .leg-left,
+.sprite-scene.pos-top_guard .opponent .leg-left {
+  left: 0;
+  top: 39px;
+  height: 32px;
+  transform: rotate(34deg);
+}
+
+.sprite-scene.pos-bottom_guard .player .leg-right,
+.sprite-scene.pos-top_guard .opponent .leg-right {
+  right: 0;
+  top: 39px;
+  height: 32px;
+  transform: rotate(-34deg);
+}
+
+.sprite-scene.pos-bottom_half_guard .player .leg-left,
+.sprite-scene.pos-top_half_guard .opponent .leg-left {
+  left: 1px;
+  height: 34px;
+  transform: rotate(32deg);
+}
+
+.sprite-scene.pos-bottom_half_guard .player .leg-right,
+.sprite-scene.pos-top_half_guard .opponent .leg-right {
+  right: 10px;
+  height: 22px;
+  transform: rotate(-4deg);
+}
+
+.sprite-scene.pos-side_control .player .arm-left,
+.sprite-scene.pos-opponent_side_control .opponent .arm-left {
+  left: -6px;
+  top: 21px;
+  height: 38px;
+  transform: rotate(78deg);
+}
+
+.sprite-scene.pos-side_control .player .arm-right,
+.sprite-scene.pos-opponent_side_control .opponent .arm-right {
+  right: -6px;
+  top: 21px;
+  height: 38px;
+  transform: rotate(-78deg);
+}
+
+.sprite-scene.pos-knee_on_belly .player .leg-left {
+  left: 5px;
+  top: 40px;
+  height: 34px;
+  transform: rotate(34deg);
+}
+
+.sprite-scene.pos-knee_on_belly .player .leg-right {
+  right: 4px;
+  top: 41px;
+  height: 24px;
+  transform: rotate(-28deg);
+}
+
+.sprite-scene.pos-mount .player .leg-left,
+.sprite-scene.pos-opponent_mount .opponent .leg-left {
+  left: 0;
+  top: 42px;
+  height: 35px;
+  transform: rotate(24deg);
+}
+
+.sprite-scene.pos-mount .player .leg-right,
+.sprite-scene.pos-opponent_mount .opponent .leg-right {
+  right: 0;
+  top: 42px;
+  height: 35px;
+  transform: rotate(-24deg);
+}
+
+.sprite-scene.pos-mount .opponent .arm-left,
+.sprite-scene.pos-opponent_mount .player .arm-left {
+  transform: rotate(70deg);
+}
+
+.sprite-scene.pos-mount .opponent .arm-right,
+.sprite-scene.pos-opponent_mount .player .arm-right {
+  transform: rotate(-70deg);
+}
+
+.sprite-scene.pos-back_control .player .arm-left,
+.sprite-scene.pos-opponent_back_control .opponent .arm-left {
+  left: 2px;
+  top: 15px;
+  height: 35px;
+  transform: rotate(45deg);
+}
+
+.sprite-scene.pos-back_control .player .arm-right,
+.sprite-scene.pos-opponent_back_control .opponent .arm-right {
+  right: 2px;
+  top: 15px;
+  height: 35px;
+  transform: rotate(-45deg);
+}
+
+.sprite-scene.pos-back_control .player .leg-left,
+.sprite-scene.pos-opponent_back_control .opponent .leg-left {
+  left: 0;
+  height: 35px;
+  transform: rotate(26deg);
+}
+
+.sprite-scene.pos-back_control .player .leg-right,
+.sprite-scene.pos-opponent_back_control .opponent .leg-right {
+  right: 0;
+  height: 35px;
+  transform: rotate(-26deg);
+}
+
+.hand {
+  display: grid;
+  gap: 7px;
+}
+
+.card,
+.choice-card {
+  width: 100%;
+  padding: 10px;
+  color: var(--ink);
+  background: #f8f1d8;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.card {
+  min-height: 78px;
+  display: grid;
+  gap: 7px;
+}
+
+.combat-screen .card {
+  min-height: 66px;
+  padding: 8px;
+  gap: 5px;
+}
+
+.card:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.85);
+  opacity: 0.62;
+}
+
+.card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  color: var(--dark);
+}
+
+.card-type {
+  min-width: 58px;
+  padding: 4px 5px;
+  border: 2px solid var(--line);
+  color: var(--dark);
+  font-size: 0.62rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card-title {
+  min-width: 0;
+  color: var(--dark);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.card-cost {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  background: var(--dark);
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.card-body {
+  color: #263234;
+  font-size: 0.88rem;
+  line-height: 1.22;
+}
+
+.combat-screen .card-body {
+  font-size: 0.8rem;
+  line-height: 1.16;
+}
+
+.type-takedown {
+  background: var(--orange);
+}
+
+.type-guard {
+  background: var(--blue);
+}
+
+.type-defense,
+.type-escape {
+  background: var(--yellow);
+}
+
+.type-sweep {
+  background: var(--cyan);
+}
+
+.type-submission {
+  background: var(--purple);
+}
+
+.type-pass,
+.type-advance {
+  background: var(--green);
+}
+
+.type-control {
+  background: var(--gray);
+}
+
+.type-recovery {
+  background: var(--white);
+}
+
+.choice-card {
+  display: grid;
+  gap: 9px;
+  min-height: 118px;
+  background: var(--white);
+  color: var(--dark);
+}
+
+.choice-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.choice-card p {
+  margin: 0;
+  line-height: 1.28;
+}
+
+.reward-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.run-stats {
+  display: grid;
+  gap: 8px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(5, 10, 12, 0.72);
+}
+
+.modal-card {
+  width: min(100%, 360px);
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: var(--panel);
+}
+
+.modal-card h2 {
+  margin: 0;
+}
+
+.tutorial-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tutorial-list li {
+  padding: 10px;
+  border: 2px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.empty-note {
+  padding: 12px;
+  border: 2px dashed rgba(244, 240, 216, 0.35);
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+@media (min-height: 720px) {
+  .mat-stage {
+    min-height: 178px;
+  }
+
+  .card {
+    min-height: 92px;
+  }
+
+  .combat-screen .mat-stage {
+    min-height: 132px;
+  }
+
+  .combat-screen .card {
+    min-height: 72px;
+  }
+}
+
+@media (max-width: 350px) {
+  .app-shell {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .card {
+    padding: 8px;
+  }
+
+  .card-type {
+    min-width: 50px;
+    font-size: 0.56rem;
+  }
+}
